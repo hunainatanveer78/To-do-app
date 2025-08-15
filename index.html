@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>To-do app</title>
+<style>
+body{font-family:Arial,sans-serif;
+    background:#f0f0f0;
+    display:flex;
+    justify-content:center;
+    align-items:flex-start;
+    padding-top:50px;
+    margin:0;
+}
+.box{background:#fff;
+    padding:20px;
+    border-radius:8px;
+    width:400px;
+    box-shadow:0 8px 24px rgba(0,0,0,0.1);
+}
+input{width:70%;
+    padding:8px;
+    font-size:16px;
+    border:1px solid #ccc;
+    border-radius:5px;
+}
+button{padding:8px 12px;
+    margin-left:5px;
+    background:#080685;
+    color:#fff;
+    border:none;
+    border-radius:5px;
+    cursor:pointer;
+}
+.tasks{
+    margin-top:20px;
+}
+.item{display:flex;
+    align-items:center;
+    margin-bottom:10px;
+    gap:5px;
+}
+.item p{
+margin:0;
+    flex:1;
+}
+.item button{
+    background:#eee;
+color:#111;
+padding:5px 8px;
+border-radius:4px;
+border:none;
+cursor:pointer;
+}
+</style>
+</head>
+<body>
+<div class="box">
+  <div>
+    <input class="entered-list" placeholder="Write something...">
+    <button class="add-list">Add</button>
+  </div>
+  <div class="tasks"></div>
+</div>
+
+<script>
+var input = document.querySelector('.entered-list');
+var addBtn = document.querySelector('.add-list');
+var tasks = document.querySelector('.tasks');
+
+
+addBtn.onclick = function() {
+  if(input.value === '') return;
+
+  tasks.innerHTML +=
+    '<div>' +
+      '<p>' + input.value + '</p>' +
+      '<button onclick="var p=this.previousElementSibling; var u=prompt(\'Edit task:\', p.innerHTML); if(u!==null && u!==\'\'){p.innerHTML=u;}">Edit</button>' +
+      '<button onclick="this.parentElement.outerHTML=\'\'">Delete</button>' +
+    '</div>';
+
+  input.value = '';
+};
+</script>
+</body>
+</html>
